@@ -19,7 +19,7 @@
 | | Ring | 48 mm diameter, 1 mm thick |
 | | Bearing pockets | 13.2 mm diameter, 4 mm deep |
 | | Axle hole | 9 mm |
-| Spacer | Outer diameter × length | 20 × 20 mm |
+| Spacer | Outer diameter × length | 30 × 20 mm |
 | | Bore | 6.8 mm |
 | `Mount3030` | Size, without the key | 82 × 30 × 29 mm |
 | | Axle hole | 5.3 mm (ISO M5, fine fit) |
