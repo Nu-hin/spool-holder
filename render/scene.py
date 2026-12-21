@@ -25,8 +25,8 @@ PRINTED = {"CenteringCone": (-1, 0, 0), "Spacer": (1, 0, 0),
 
 p = argparse.ArgumentParser()
 p.add_argument("--shot", choices=SHOTS, required=True)
-p.add_argument("--width", type=int, default=2400)
-p.add_argument("--samples", type=int, default=512)
+p.add_argument("--width", type=int, default=1600)
+p.add_argument("--samples", type=int, default=256)
 p.add_argument("--out", default=os.path.join(HERE, "out"))
 p.add_argument("--blend", help="also save the scene to this .blend file")
 p.add_argument("--crop", type=float, nargs=4, help="render only this region, as 0-1 fractions from bottom left")
