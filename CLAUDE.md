@@ -69,6 +69,7 @@ render/render.sh export                                 # after a model change
 render/render.sh 3030-spool --width 960 --samples 64    # quick draft; overwrites the final unless --out is set
 ```
 
+- Start full-quality renders only when the user asks, since they take minutes. After a model change, say which images are outdated instead.
 - Shots: `3030`, `3030-spool`, `2020`, `2020-spool`. Images go to `render/out/`, meshes to `render/meshes/`; git ignores both.
 - `export.py` reads the saved `.FCStd` and leaves it unchanged. Unsaved GUI changes are not exported.
 - `scene.py` assigns materials by part label, so a new or renamed part needs an entry in `material()`; a printed part also needs its print direction in `PRINTED`.
