@@ -4,18 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool hangs by its bore on two mirrored cones, which turn on bearings around a fixed M5 axle. One mount holds the axle on a 3030 aluminium extrusion.
+A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool hangs by its bore on two mirrored cones, which turn on bearings around a fixed M5 axle. One mount holds the axle on a 3030 or 2020 aluminium extrusion.
 
 Printed parts (one body each; `Spool` is a reference model only):
 
 - `CenteringCone` (2 pcs): holds two 695ZZ bearings (5 × 13 × 4 mm). Print it wide end down; the sacrificial layer above the wide-end bearing pocket is punched out after printing.
 - `Spacer`: fixed cylinder between the cones, with an M5 heat insert (6.8 mm OD, 10 mm long) in each end.
-- `Mount`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut. Print it on its side, with the 45° slope on the key facing down.
+- `Mount3030`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut. Print it on its side, with the 45° slope on the key facing down.
+- `Mount2020`: alternative to `Mount3030` for 2020 T-slot and V-slot extrusion with a 6 mm slot, fixed with two M5×10 screws and T-nuts. An independent copy of the `Mount3030` features, so shared changes go into both. Its 10.5 mm wings keep the screw tips clear of a 5.5 mm deep slot. Same print orientation.
+
+`Assembly3030` and `Assembly2020` link the same part bodies but have separate links and joints; position changes go into both. After resizing a part, check that joined parts followed: the Assembly joints cache positions.
 
 Other hardware:
 
 - M5 cap head screws, lengths including the head: 65 mm on the mount side, 40 mm on the free side.
-- Three 1 mm metal M5 spacers: one between each cone and `Spacer`, one between a cone and `Mount`. They touch only the bearings' inner rings.
+- Three 1 mm metal M5 spacers: one between each cone and `Spacer`, one between a cone and the mount. They touch only the bearings' inner rings.
 
 ## Workflow
 

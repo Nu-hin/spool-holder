@@ -1,6 +1,6 @@
 # Spool holder
 
-A 3D-printed filament spool holder for 3030 aluminium extrusion. The spool hangs by its bore on two cones, which turn on ball bearings around a fixed M5 axle. A ring on the outer end of each cone keeps the spool from sliding off.
+A 3D-printed filament spool holder for 3030 or 2020 aluminium extrusion. The spool hangs by its bore on two cones, which turn on ball bearings around a fixed M5 axle. A ring on the outer end of each cone keeps the spool from sliding off.
 
 ![Spool holder with a spool](doc/images/assembly-with-spool.png)
 
@@ -23,7 +23,8 @@ The modelled spool is 200 mm in diameter and 60 mm wide, with a 60 mm bore.
 |---|---|---|
 | 2 | Centering cone | [`stl/CenteringCone.stl`](stl/CenteringCone.stl) |
 | 1 | Spacer | [`stl/Spacer.stl`](stl/Spacer.stl) |
-| 1 | Mount | [`stl/Mount.stl`](stl/Mount.stl) |
+| 1 | Mount for 3030 extrusion, or | [`stl/Mount3030.stl`](stl/Mount3030.stl) |
+| | mount for 2020 extrusion | [`stl/Mount2020.stl`](stl/Mount2020.stl) |
 
 ### Hardware
 
@@ -34,12 +35,16 @@ The modelled spool is 200 mm in diameter and 60 mm wide, with a 60 mm bore.
 | 1 | M5 cap head screw (ISO 4762) | M5×35 (40 mm with head) | Axle, free side |
 | 2 | M5 heat-set insert | 6.8 mm outer diameter, 10 mm long | One in each end of the spacer |
 | 3 | Metal M5 washer | 5 × 7 × 1 mm | Between cones, spacer and mount |
-| 2 | M6 cap head screw (ISO 4762) | M6×10 | Mount to extrusion |
-| 2 | M6 T-nut for 3030 extrusion | 8 mm slot, 15.5 mm long | Mount to extrusion |
+| 2 | M6 cap head screw (ISO 4762) | M6×10 | `Mount3030` to extrusion |
+| 2 | M6 T-nut for 3030 extrusion | 8 mm slot, 15.5 mm long | `Mount3030` to extrusion |
+| 2 | M5 cap head screw (ISO 4762) | M5×10 | `Mount2020` to extrusion |
+| 2 | M5 T-nut for 2020 extrusion | 6 mm slot, up to 22 mm long | `Mount2020` to extrusion |
 
-The washers must be no wider than 7 mm, so that they touch only the inner rings of the bearings. The M6 length depends on the T-nuts and the slot depth: the tip reaches 6.4 mm into the slot with M6×10.
+The washers must be no wider than 7 mm, so that they touch only the inner rings of the bearings. Only one pair of mounting screws and T-nuts is needed, to match the mount. Their length depends on the T-nuts and the slot depth: the tip reaches 6.4 mm into the slot with M6×10 on `Mount3030`, and 4.9 mm with M5×10 on `Mount2020`.
 
-Tools: 4 mm and 5 mm hex keys, and a soldering iron for the inserts.
+`Mount2020` fits 2020 profiles with a 6 mm slot, both T-slot (Voron 2.4 and Trident) and V-slot (top bar of the Creality Ender 3 Pro).
+
+Tools: a 4 mm hex key, a 5 mm hex key for `Mount3030`, and a soldering iron for the inserts.
 
 ## Documentation
 
@@ -49,6 +54,6 @@ Tools: 4 mm and 5 mm hex keys, and a soldering iron for the inserts.
 
 ## Files
 
-- `spool-holder.FCStd`: FreeCAD 1.1 model with all parts and the assembly
+- `spool-holder.FCStd`: FreeCAD 1.1 model with all parts and an assembly for each mount
 - `stl/`: printed parts
 - `doc/`: documentation and images

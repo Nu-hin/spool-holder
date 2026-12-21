@@ -10,7 +10,7 @@ The STL files are not in print orientation. Rotate them in the slicer as shown:
 |---|---|---|
 | Centering cone | 2 | Wide end, with the ring |
 | Spacer | 1 | Either end |
-| Mount | 1 | Long side, with the 45° slope of the key facing down |
+| `Mount3030` or `Mount2020` | 1 | Long side, with the 45° slope of the key facing down |
 
 ## Notes
 

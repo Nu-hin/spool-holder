@@ -4,7 +4,7 @@ See the [bill of materials](../README.md#bill-of-materials) for the parts.
 
 ![Exploded view](images/exploded.png)
 
-From left to right: M5×35 screw, bearing, cone, bearing, washer, spacer, washer, bearing, cone, bearing, washer, mount with its two M6 screws, M5×60 screw. The heat-set inserts and T-nuts are not shown.
+From left to right: M5×35 screw, bearing, cone, bearing, washer, spacer, washer, bearing, cone, bearing, washer, mount with its two M6 screws, M5×60 screw. The images show `Mount3030`; `Mount2020` goes together the same way, with M5×10 screws. The heat-set inserts and T-nuts are not shown.
 
 ## 1. Prepare the parts
 
@@ -30,9 +30,9 @@ The section shows the finished axle, with the two screw tips meeting inside the 
 
 ## 3. Fix it to the extrusion
 
-1. Put the M6 screws through the wings of the mount and start a T-nut on each.
+1. Put the mounting screws (M6 for `Mount3030`, M5 for `Mount2020`) through the wings of the mount and start a T-nut on each.
 2. Place the mount on the extrusion with its key in the slot.
-3. Tighten the M6 screws with a 5 mm hex key. The key passes beside the cones.
+3. Tighten the screws with a hex key: 5 mm for M6, 4 mm for M5. The key passes beside the cones.
 
 ## 4. Load a spool
 

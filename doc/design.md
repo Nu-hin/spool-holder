@@ -21,19 +21,24 @@
 | | Axle hole | 9 mm |
 | Spacer | Outer diameter × length | 20 × 20 mm |
 | | Bore | 6.8 mm |
-| Mount | Size, without the key | 82 × 30 × 29 mm |
+| `Mount3030` | Size, without the key | 82 × 30 × 29 mm |
 | | Axle hole | 5.3 mm (ISO M5, fine fit) |
 | | M6 hole spacing | 56 mm |
 | | Key | 34 × 7.7 × 2 mm |
+| `Mount2020` | Size, without the key | 82 × 20 × 29 mm |
+| | Axle hole | 5.3 mm (ISO M5, fine fit) |
+| | M5 hole spacing | 56 mm |
+| | Wing thickness | 10.5 mm |
+| | Key | 34 × 5.7 × 2 mm |
 | Assembly | Distance between the rings | 66 mm |
 
 ## Editing the model
 
-`spool-holder.FCStd` is the source of truth. The parts are parametric PartDesign bodies, linked into one assembly:
+`spool-holder.FCStd` is the source of truth. The parts are parametric PartDesign bodies, linked into two assemblies, `Assembly3030` and `Assembly2020` (hidden by default). Both share the part bodies but have their own links and joints, so repeat any change of position in both.
 
-- **Printed:** `CenteringCone`, `Spacer`, `Mount`
-- **Reference only:** `Spool`, `bearing`, `Washer`, `ScrewMount M5x60`, `ScrewFree M5x35`, `Screw M6x10`, `Extrusion3030`
+- **Printed:** `CenteringCone`, `Spacer`, `Mount3030`, `Mount2020`
+- **Reference only:** `Spool`, `bearing`, `Washer`, `ScrewMount M5x60`, `ScrewFree M5x35`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
 
-The slot of `Extrusion3030` uses typical dimensions, apart from its 8 mm opening. Measure your own extrusion before relying on the slot depth.
+The slots of `Extrusion3030` and `Extrusion2020` use typical dimensions, apart from their 8 mm and 6 mm openings. `Extrusion2020` is a T-slot profile. Measure your own extrusion before relying on the slot depth. The wings of `Mount2020` keep the M5×10 tips clear of slots at least 5.5 mm deep.
 
 After changing a printed part, export its body to `stl/` again.
