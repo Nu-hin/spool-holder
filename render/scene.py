@@ -11,14 +11,26 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 MESHES = os.path.join(HERE, "meshes")
 S = 0.01  # Blender units per mm; object coordinates stay in mm
-VIEW = Vector((-1, -0.9, 0.55))
 
+# layout and set name functions below; view points from the scene to the camera
+WALL_VIEW = (-1, -0.9, 0.55)
 SHOTS = {
-    "3030": ("Assembly3030", False),
-    "3030-spool": ("Assembly3030", True),
-    "2020": ("Assembly2020", False),
-    "2020-spool": ("Assembly2020", True),
+    "3030": dict(layout="assembled", args=("Assembly3030", False), set="wall", view=WALL_VIEW, aspect=0.625),
+    "3030-spool": dict(layout="assembled", args=("Assembly3030", True), set="wall", view=WALL_VIEW, aspect=0.8),
+    "2020": dict(layout="assembled", args=("Assembly2020", False), set="wall", view=WALL_VIEW, aspect=0.625),
+    "2020-spool": dict(layout="assembled", args=("Assembly2020", True), set="wall", view=WALL_VIEW, aspect=0.8),
+    "exploded": dict(layout="exploded", args=("Assembly3030",), set="plain", view=(-0.5, -1, 0.3), aspect=0.28),
+    "print": dict(layout="print_bed", args=(), set="bed", view=(-0.05, -1, 0.75), aspect=0.36),
 }
+# Order along the axle in the exploded view, by link name; the gap in mm follows each part
+EXPLODED = (("ScrewFreeLink", 14), ("BearingLeftOuter", 24), ("ConeLeft", 14), ("BearingLeftInner", 12),
+            ("WasherLeft", 16), ("SpacerLink", 12), ("WasherRight", 12), ("BearingRightInner", 18),
+            ("ConeRight", 28), ("BearingRightOuter", 12), ("WasherMount", 36), ("MountRight", 14),
+            ("ScrewMountLink", 0))
+MOUNT_SCREWS, SCREW_PULL = ("ScrewM6Left", "ScrewM6Right"), 30
+# Parts on the print bed: label, X, Y in mm, turn in degrees
+PRINT_BED = (("CenteringCone", 0, 0, 0), ("Spacer", 52, 0, 0),
+             ("Mount3030", 124, 0, 14), ("Mount2020", 218, 0, 14))
 # Print direction in the part's own coordinates
 PRINTED = {"CenteringCone": (-1, 0, 0), "Spacer": (1, 0, 0),
            "Mount3030": (0, 1, 0), "Mount2020": (0, 1, 0)}
@@ -159,7 +171,21 @@ def wall():
     return n.mat
 
 
-ALUMINIUM, BLACK, WALL = aluminium(), black_plastic(), wall()
+def pei():
+    """Dark powder-coated PEI print bed."""
+    n = Nodes("PEI")
+    pos = n.add("NewGeometry").outputs["Position"]
+    grain = n.noise(pos, 480, 1)
+    bump = n.add("Bump")
+    bump.inputs["Strength"].default_value = 0.4
+    bump.inputs["Distance"].default_value = 0.002
+    n.set(bump.inputs["Height"], grain)
+    n.bsdf_set(Base_Color=(0.022, 0.022, 0.024, 1), Roughness=n.remap(n.noise(pos, 1.5), 0.42, 0.52),
+               Normal=bump.outputs[0])
+    return n.mat
+
+
+ALUMINIUM, BLACK = aluminium(), black_plastic()
 NICKEL = metal("Nickel", (0.70, 0.66, 0.59), 0.2, 0.15)
 STEEL = metal("Steel", (0.62, 0.63, 0.65), 0.12, 0.1)
 
@@ -191,29 +217,71 @@ def load(name):
     return mesh
 
 
-assembly, with_spool = SHOTS[args.shot]
 with open(os.path.join(MESHES, "scene.json")) as f:
-    parts = json.load(f)[assembly]
-corners, back = [], -1e9
-for part in parts:
-    if part["label"] == "Spool" and not with_spool:
-        continue
-    matrix = Matrix(part["matrix"])
-    mesh = load(part["mesh"])
-    mesh.materials.append(material(part["label"], matrix))
-    obj = bpy.data.objects.new(part["name"], mesh)
+    ASSEMBLIES = json.load(f)
+
+
+def bounds(mesh, matrix):
+    points = np.load(os.path.join(MESHES, mesh + ".npz"))["points"] @ np.array(matrix.to_3x3()).T
+    points += np.array(matrix.translation)
+    return points.min(0), points.max(0)
+
+
+# Layouts return (name, label, mesh, matrix in mm) for every object
+
+def assembled(assembly, with_spool):
+    return [(p["name"], p["label"], p["mesh"], Matrix(p["matrix"])) for p in ASSEMBLIES[assembly]
+            if with_spool or p["label"] != "Spool"]
+
+
+def exploded(assembly):
+    links = {}
+    for name, label, mesh, matrix in assembled(assembly, False):
+        if label == "CenteringCone":
+            mesh += "-punched"
+        links.setdefault(name, []).append((name, label, mesh, matrix))
+    result, x, shift = [], 0, {}
+    for name, gap in EXPLODED:
+        boxes = [bounds(mesh, matrix) for _, _, mesh, matrix in links[name]]
+        left, right = min(lo[0] for lo, _ in boxes), max(hi[0] for _, hi in boxes)
+        shift[name] = x - left
+        x += right - left + gap
+    for name in MOUNT_SCREWS:
+        shift[name] = shift["MountRight"] - SCREW_PULL
+    for name, dx in shift.items():
+        result += [(n, l, m, Matrix.Translation((dx - x / 2, 0, 0)) @ mat) for n, l, m, mat in links[name]]
+    return result
+
+
+def print_bed():
+    meshes = {p["label"]: p["mesh"] for parts in ASSEMBLIES.values() for p in parts}
+    result = []
+    for label, x, y, turn in PRINT_BED:
+        upright = Vector(PRINTED[label]).rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4()
+        matrix = Matrix.Rotation(math.radians(turn), 4, "Z") @ upright
+        lo, hi = bounds(meshes[label], matrix)
+        matrix = Matrix.Translation((x - (lo[0] + hi[0]) / 2 - 109, y - (lo[1] + hi[1]) / 2, -lo[2])) @ matrix
+        result.append((label, label, meshes[label], matrix))
+    return result
+
+
+shot = SHOTS[args.shot]
+corners = []
+for name, label, mesh_name, matrix in globals()[shot["layout"]](*shot["args"]):
+    mesh = load(mesh_name)
+    mesh.materials.append(material(label, matrix))
+    obj = bpy.data.objects.new(name, mesh)
     obj.matrix_world = Matrix.Scale(S, 4) @ matrix
     scene.collection.objects.link(obj)
-    points = [obj.matrix_world @ v.co for v in mesh.vertices]
-    back = max(back, max(v.x for v in points))
-    corners += points
-
-# The extrusion's back face sits on the wall
-bpy.ops.mesh.primitive_plane_add(size=60, location=(back, 0, 0), rotation=(0, -math.pi / 2, 0))
-bpy.context.object.data.materials.append(WALL)
+    corners += [obj.matrix_world @ v.co for v in mesh.vertices]
 
 
-# --- lights and camera -------------------------------------------------------
+# --- sets: backdrop and lights -----------------------------------------------
+
+def plane(location, rotation, mat):
+    bpy.ops.mesh.primitive_plane_add(size=60, location=location, rotation=rotation)
+    bpy.context.object.data.materials.append(mat)
+
 
 def softbox(name, location, target, size, watts, color=(1, 1, 1), hidden=False):
     light = bpy.data.lights.new(name, "AREA")
@@ -226,30 +294,77 @@ def softbox(name, location, target, size, watts, color=(1, 1, 1), hidden=False):
     scene.collection.objects.link(obj)
 
 
-softbox("Key", (-4.0, 2.2, 5.0), (0.3, 0, 0), (2.5, 2.5), 480, (1, 0.97, 0.93))
-softbox("Side", (-2.0, -5.5, 1.5), (0.3, 0, 0), (1.2, 4), 140, (0.93, 0.96, 1))
-softbox("Front", (-7.0, 0.5, 0.0), (0.3, 0, 0), (4, 3), 60)
-# Faces towards -X mirror this side into the camera, which lifts the spool and cone ends
-softbox("Sheen", (-3.6, 3.6, -2.2), (0, 0, 0), (1.6, 3.0), 20)
-# Surfaces along the axle mirror the space just in front of the wall
-softbox("Rim", (0.7, -0.6, 1.1), (0, -0.15, 0), (1.6, 0.2), 5, hidden=True)
+def ambient(strength, below=None, backdrop=None):
+    """Light from all sides, fading to the strength `below` at the bottom so that metal gets contrast.
+    backdrop is the colour the camera sees instead."""
+    world = scene.world = bpy.data.worlds.new("World")
+    world.use_nodes = True
+    tree = world.node_tree
+    light = next(n for n in tree.nodes if n.type == "BACKGROUND")
+    light.inputs[0].default_value = (0.8, 0.85, 0.9, 1)
+    light.inputs[1].default_value = strength
+    if below is not None:
+        coord, split = tree.nodes.new("ShaderNodeTexCoord"), tree.nodes.new("ShaderNodeSeparateXYZ")
+        fade = tree.nodes.new("ShaderNodeMapRange")
+        for i, v in enumerate((-0.35, 0.45, below, strength), 1):
+            fade.inputs[i].default_value = v
+        tree.links.new(coord.outputs["Generated"], split.inputs[0])
+        tree.links.new(split.outputs["Z"], fade.inputs[0])
+        tree.links.new(fade.outputs[0], light.inputs[1])
+    if backdrop:
+        seen, mix = tree.nodes.new("ShaderNodeBackground"), tree.nodes.new("ShaderNodeMixShader")
+        seen.inputs[0].default_value = (*backdrop, 1)
+        output = next(n for n in tree.nodes if n.type == "OUTPUT_WORLD")
+        tree.links.new(tree.nodes.new("ShaderNodeLightPath").outputs["Is Camera Ray"], mix.inputs[0])
+        tree.links.new(light.outputs[0], mix.inputs[1])
+        tree.links.new(seen.outputs[0], mix.inputs[2])
+        tree.links.new(mix.outputs[0], output.inputs[0])
 
-world = scene.world = bpy.data.worlds.new("World")
-world.use_nodes = True
-background = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
-background.inputs[0].default_value = (0.8, 0.85, 0.9, 1)
-background.inputs[1].default_value = 0.25
+
+def set_wall():
+    # The extrusion's back face sits on the wall
+    plane((max(v.x for v in corners), 0, 0), (0, -math.pi / 2, 0), wall())
+    softbox("Key", (-4.0, 2.2, 5.0), (0.3, 0, 0), (2.5, 2.5), 480, (1, 0.97, 0.93))
+    softbox("Side", (-2.0, -5.5, 1.5), (0.3, 0, 0), (1.2, 4), 140, (0.93, 0.96, 1))
+    softbox("Front", (-7.0, 0.5, 0.0), (0.3, 0, 0), (4, 3), 60)
+    # Faces towards -X mirror this side into the camera, which lifts the spool and cone ends
+    softbox("Sheen", (-3.6, 3.6, -2.2), (0, 0, 0), (1.6, 3.0), 20)
+    # Surfaces along the axle mirror the space just in front of the wall
+    softbox("Rim", (0.7, -0.6, 1.1), (0, -0.15, 0), (1.6, 0.2), 5, hidden=True)
+    ambient(0.25)
+
+
+def set_plain():
+    softbox("Top", (0.5, -1.0, 5.0), (0, 0, 0), (7, 1.5), 260, (1, 0.97, 0.93), hidden=True)
+    softbox("Front", (-3.0, -6.0, 1.0), (0, 0, 0), (5, 1.5), 130, hidden=True)
+    softbox("End", (-6.0, 1.5, 1.5), (0, 0, 0), (2, 3), 80, (0.93, 0.96, 1), hidden=True)
+    ambient(0.9, below=0.08, backdrop=(0.9, 0.905, 0.91))
+
+
+def set_bed():
+    plane((0, 0, 0), (0, 0, 0), pei())
+    softbox("Key", (-3.0, 1.5, 4.5), (0, 0, 0), (2.5, 2.5), 300, (1, 0.97, 0.93))
+    softbox("Front", (2.5, -5.0, 3.0), (0, 0, 0), (3, 2), 170, (0.93, 0.96, 1))
+    softbox("Back", (0.5, 5.0, 2.0), (0, 0, 0), (6, 1.5), 90)
+    ambient(0.3)
+
+
+globals()["set_" + shot["set"]]()
+
+
+# --- camera ------------------------------------------------------------------
 
 camera = bpy.data.cameras.new("Camera")
 camera.lens = 85
 cam = bpy.data.objects.new("Camera", camera)
+VIEW = Vector(shot["view"])
 cam.rotation_euler = (-VIEW).to_track_quat("-Z", "Y").to_euler()
 scene.collection.objects.link(cam)
 scene.camera = cam
 
 r = scene.render
 r.resolution_x = args.width
-r.resolution_y = round(args.width * (0.8 if with_spool else 0.625))
+r.resolution_y = round(args.width * shot["aspect"])
 bpy.context.view_layer.update()
 cam.location, _ = cam.camera_fit_coords(
     bpy.context.evaluated_depsgraph_get(), [c for v in corners for c in v])

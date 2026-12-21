@@ -4,7 +4,9 @@ The parts are designed for PETG with 0.2 mm layers and print without support.
 
 The STL files are not in print orientation. Rotate them in the slicer as shown:
 
-![Parts in print orientation](images/print-orientation.png)
+![Parts in print orientation](images/print-orientation.jpg)
+
+From left to right: centering cone, spacer, `Mount3030`, `Mount2020`. Print only the mount that fits your extrusion.
 
 | Part | Qty | On the bed |
 |---|---|---|

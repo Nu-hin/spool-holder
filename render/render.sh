@@ -1,6 +1,6 @@
 #!/bin/bash
 # Usage: render.sh export            export meshes from the saved model
-#        render.sh SHOT [options]    render 3030, 3030-spool, 2020 or 2020-spool (options: see scene.py)
+#        render.sh SHOT [options]    render one shot (names: SHOTS in scene.py; options: top of scene.py)
 #        render.sh all [options]     export, then render every shot
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
@@ -24,6 +24,6 @@ render() {
 
 case ${1:?see usage in the script} in
     export) export_meshes ;;
-    all) shift; export_meshes; for s in 3030 3030-spool 2020 2020-spool; do render "$s" "$@"; done ;;
+    all) shift; export_meshes; for s in 3030 3030-spool 2020 2020-spool exploded print; do render "$s" "$@"; done ;;
     *) render "$@" ;;
 esac

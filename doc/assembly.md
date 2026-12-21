@@ -2,7 +2,7 @@
 
 See the [bill of materials](../README.md#bill-of-materials) for the parts.
 
-![Exploded view](images/exploded.png)
+![Exploded view](images/exploded.jpg)
 
 From left to right: M5×35 screw, bearing, cone, bearing, washer, spacer, washer, bearing, cone, bearing, washer, mount with its two M6 screws, M5×60 screw. The images show `Mount3030`; `Mount2020` goes together the same way, with M5×10 screws. The heat-set inserts and T-nuts are not shown.
 
