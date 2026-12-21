@@ -2,6 +2,8 @@
 
 A 3D-printed filament spool holder for 3030 or 2020 aluminium extrusion. The spool hangs by its bore on two cones, which turn on ball bearings around a fixed M5 axle. A ring on the outer end of each cone keeps the spool from sliding off.
 
+Also on [Printables](https://www.printables.com/model/1969559-super-smooth-ball-bearing-spool-holder-for-3030-20).
+
 ![Spool holder with a spool](doc/images/assembly-with-spool.jpg)
 
 ![Spool holder without a spool](doc/images/assembly.jpg)
