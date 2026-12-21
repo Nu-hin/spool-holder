@@ -11,7 +11,7 @@ A 3D-printed filament spool holder for 3030 or 2020 aluminium extrusion. The spo
 | | |
 |---|---|
 | Bore | more than 48 mm, to pass over the rings |
-| Width | up to 66 mm |
+| Width | up to 64 mm |
 
 The modelled spool is 200 mm in diameter and 60 mm wide, with a 60 mm bore.
 

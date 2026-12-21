@@ -16,7 +16,7 @@
 |---|---|---|
 | Cone | Small / wide end diameter | 32 / 40 mm |
 | | Length, including the ring | 23 mm |
-| | Ring | 48 mm diameter, 1 mm thick |
+| | Ring | 48 mm diameter, 1.8 mm thick |
 | | Bearing pockets | 13.2 mm diameter, 4 mm deep |
 | | Axle hole | 9 mm |
 | Spacer | Outer diameter × length | 30 × 20 mm |
@@ -30,7 +30,7 @@
 | | M5 hole spacing | 56 mm |
 | | Wing thickness | 10.5 mm |
 | | Key | 34 × 5.7 × 2 mm |
-| Assembly | Distance between the rings | 66 mm |
+| Assembly | Distance between the rings | 64.4 mm |
 
 ## Editing the model
 
