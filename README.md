@@ -2,9 +2,9 @@
 
 A 3D-printed filament spool holder for 3030 or 2020 aluminium extrusion. The spool hangs by its bore on two cones, which turn on ball bearings around a fixed M5 axle. A ring on the outer end of each cone keeps the spool from sliding off.
 
-![Spool holder with a spool](doc/images/assembly-with-spool.png)
+![Spool holder with a spool](doc/images/assembly-with-spool.jpg)
 
-![Spool holder without a spool](doc/images/assembly.png)
+![Spool holder without a spool](doc/images/assembly.jpg)
 
 ## Spool size
 
@@ -57,3 +57,4 @@ Tools: a 4 mm hex key, a 5 mm hex key for `Mount3030`, and a soldering iron for 
 - `spool-holder.FCStd`: FreeCAD 1.1 model with all parts and an assembly for each mount
 - `stl/`: printed parts
 - `doc/`: documentation and images
+- `render/`: scripts for the photorealistic images, using FreeCAD and Blender

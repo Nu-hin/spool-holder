@@ -58,3 +58,20 @@ for b in doc.findObjects("PartDesign::Body"):
     mesh = MeshPart.meshFromShape(Shape=b.Shape, LinearDeflection=0.05, AngularDeflection=0.2)
     mesh.write(os.path.join(os.path.dirname(doc.FileName), b.Label + ".stl"))
 ```
+
+## Rendering
+
+`render/` makes the photorealistic images with Blender 5.3 (flatpak `org.blender.Blender`) and Cycles on the CPU.
+
+```bash
+render/render.sh all                                    # export meshes, render every shot (about 25 min)
+render/render.sh export                                 # after a model change
+render/render.sh 3030-spool --width 960 --samples 64    # quick draft; overwrites the final unless --out is set
+```
+
+- Shots: `3030`, `3030-spool`, `2020`, `2020-spool`. Images go to `render/out/`, meshes to `render/meshes/`; git ignores both.
+- `export.py` reads the saved `.FCStd` and leaves it unchanged. Unsaved GUI changes are not exported.
+- `scene.py` assigns materials by part label, so a new or renamed part needs an entry in `material()`; a printed part also needs its print direction in `PRINTED`.
+- Axes: the axle runs along X with the mount at +X, the extrusion along Y, and up is +Z.
+- Layer lines are 0.2 mm, so they show only at about 2400 px wide. Use `--crop` to check them quickly.
+- `doc/images/assembly.jpg` and `assembly-with-spool.jpg` are `3030` and `3030-spool` scaled to 1600 px, JPEG quality 90.
