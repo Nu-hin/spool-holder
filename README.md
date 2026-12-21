@@ -56,3 +56,10 @@ The washers must be no wider than 7 mm, so that they touch only the inner rings 
 - `stl/`: printed parts
 - `doc/`: documentation and images
 - `render/`: scripts for the photorealistic images, using FreeCAD and Blender
+- `LICENSE`: licence text
+
+## Licence
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use, change, share and sell this work, as long as you credit Nikita Chernukhin.
+
+The licence does not cover the imported reference models in `spool-holder.FCStd`: the ball bearing, and the heat insert by Innerscene (CC0).
