@@ -37,7 +37,7 @@
 `spool-holder.FCStd` is the source of truth. The parts are parametric PartDesign bodies, linked into two assemblies, `Assembly3030` and `Assembly2020` (hidden by default). Both share the part bodies but have their own links and joints, so repeat any change of position in both.
 
 - **Printed:** `CenteringCone`, `Spacer`, `Mount3030`, `Mount2020`
-- **Reference only:** `Spool`, `bearing`, `Washer`, `ScrewMount M5x60`, `ScrewFree M5x35`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
+- **Reference only:** `Spool`, `bearing`, `Washer`, `HeatInsert`, `ScrewMount M5x60`, `ScrewFree M5x35`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
 
 The slots of `Extrusion3030` and `Extrusion2020` use typical dimensions, apart from their 8 mm and 6 mm openings. `Extrusion2020` is a T-slot profile. Measure your own extrusion before relying on the slot depth. The wings of `Mount2020` keep the M5×10 tips clear of slots at least 5.5 mm deep.
 

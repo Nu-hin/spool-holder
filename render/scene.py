@@ -24,7 +24,7 @@ SHOTS = {
 }
 # Order along the axle in the exploded view, by link name; the gap in mm follows each part
 EXPLODED = (("ScrewFreeLink", 14), ("BearingLeftOuter", 24), ("ConeLeft", 14), ("BearingLeftInner", 12),
-            ("WasherLeft", 16), ("SpacerLink", 12), ("WasherRight", 12), ("BearingRightInner", 18),
+            ("WasherLeft", 12), ("InsertLeft", 14), ("SpacerLink", 14), ("InsertRight", 12), ("WasherRight", 12), ("BearingRightInner", 18),
             ("ConeRight", 28), ("BearingRightOuter", 12), ("WasherMount", 36), ("MountRight", 14),
             ("ScrewMountLink", 0))
 MOUNT_SCREWS, SCREW_PULL = ("ScrewM6Left", "ScrewM6Right"), 30
@@ -188,6 +188,7 @@ def pei():
 ALUMINIUM, BLACK = aluminium(), black_plastic()
 NICKEL = metal("Nickel", (0.70, 0.66, 0.59), 0.2, 0.15)
 STEEL = metal("Steel", (0.62, 0.63, 0.65), 0.12, 0.1)
+BRASS = metal("Brass", (0.80, 0.56, 0.22), 0.2, 0.1)
 
 
 def material(label, matrix):
@@ -201,6 +202,8 @@ def material(label, matrix):
         return BLACK
     if label in ("Washer", "bearing"):
         return STEEL
+    if label == "HeatInsert":
+        return BRASS
     raise ValueError("no material for part " + label)
 
 
