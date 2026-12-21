@@ -2,7 +2,7 @@
 
 The parts are designed for PETG with 0.2 mm layers and print without support.
 
-The STL files are not in print orientation. Rotate them in the slicer as shown:
+The STL files are already in print orientation:
 
 ![Parts in print orientation](images/print-orientation.jpg)
 

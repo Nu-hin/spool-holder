@@ -44,8 +44,6 @@ The washers must be no wider than 7 mm, so that they touch only the inner rings 
 
 `Mount2020` fits 2020 profiles with a 6 mm slot, both T-slot (Voron 2.4 and Trident) and V-slot (top bar of the Creality Ender 3 Pro).
 
-Tools: a 4 mm hex key, a 5 mm hex key for `Mount3030`, and a soldering iron for the inserts.
-
 ## Documentation
 
 - [Printing](doc/printing.md): orientation of each part

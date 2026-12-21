@@ -24,6 +24,10 @@ Other hardware:
 
 The user models in the FreeCAD GUI, and the `.FCStd` file is the source of truth. Use headless scripts to inspect, check and export it.
 
+The `Placement` of each printed body puts it in print orientation, resting on Z = 0, so every STL export is ready to print. Set it on new printed parts too, and check it after changing a part's size. The assembly links ignore it.
+
+`printables.com/` holds the Printables listing. Its `stl/` files are copies of `stl/` with the quantity in the name, so update both together. After editing `description.md`, regenerate `description.html` with `pandoc -s -f markdown-smart --metadata pagetitle="Description"`.
+
 Before writing to an `.FCStd`:
 
 - Make sure the user has closed it in the GUI; otherwise their next save overwrites the change.

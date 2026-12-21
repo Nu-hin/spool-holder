@@ -41,4 +41,4 @@
 
 The slots of `Extrusion3030` and `Extrusion2020` use typical dimensions, apart from their 8 mm and 6 mm openings. `Extrusion2020` is a T-slot profile. Measure your own extrusion before relying on the slot depth. The wings of `Mount2020` keep the M5×10 tips clear of slots at least 5.5 mm deep.
 
-After changing a printed part, export its body to `stl/` again.
+The placement of each printed body puts it in print orientation, resting on Z = 0. The assembly links ignore it. After changing a printed part, check that it still rests on Z = 0 and export its body to `stl/` again.
