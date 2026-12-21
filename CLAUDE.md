@@ -4,9 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool stands freely on 4 GT2 smooth idlers (20T size, 5 mm bore), which carry its weight and let it turn.
+A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool hangs by its bore on two mirrored cones, which turn on bearings around a fixed M5 axle. One mount holds the axle on a 3030 aluminium extrusion.
 
-Idler outer diameter, width and flange size vary by vendor: ask the user for measured values.
+Printed parts (one body each; `Spool` is a reference model only):
+
+- `CenteringCone` (2 pcs): holds two 695ZZ bearings (5 × 13 × 4 mm). Print it small end down; the sacrificial layer above the small bearing pocket is punched out after printing.
+- `Spacer`: fixed cylinder between the cones, with an M5 heat insert (6.8 mm OD, 10 mm long) in each end.
+- `Mount`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut.
+
+Other hardware:
+
+- M5 cap head screws, lengths including the head: 65 mm on the mount side, 40 mm on the free side.
+- Three 1 mm metal M5 spacers: one between each cone and `Spacer`, one between a cone and `Mount`. They touch only the bearings' inner rings.
 
 ## Workflow
 
