@@ -8,9 +8,9 @@ A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spo
 
 Printed parts (one body each; `Spool` is a reference model only):
 
-- `CenteringCone` (2 pcs): holds two 695ZZ bearings (5 × 13 × 4 mm). Print it small end down; the sacrificial layer above the small bearing pocket is punched out after printing.
+- `CenteringCone` (2 pcs): holds two 695ZZ bearings (5 × 13 × 4 mm). Print it wide end down; the sacrificial layer above the wide-end bearing pocket is punched out after printing.
 - `Spacer`: fixed cylinder between the cones, with an M5 heat insert (6.8 mm OD, 10 mm long) in each end.
-- `Mount`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut.
+- `Mount`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut. Print it on its side, with the 45° slope on the key facing down.
 
 Other hardware:
 
