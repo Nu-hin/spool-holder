@@ -191,11 +191,11 @@ def material(label, matrix):
         return petg(label, PRINTED[label], matrix)
     if label.startswith("Extrusion"):
         return ALUMINIUM
-    if label.startswith("Screw"):
+    if label.startswith(("Screw", "Nut", "Rod")):
         return NICKEL
     if label == "Spool":
         return BLACK
-    if label in ("Washer", "bearing") or label.startswith(("Nut", "Rod")):
+    if label in ("Washer", "bearing"):
         return STEEL
     raise ValueError("no material for part " + label)
 
