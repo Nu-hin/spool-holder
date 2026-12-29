@@ -24,7 +24,7 @@ SHOTS = {
 }
 # Order along the axle in the exploded view, by link name; the gap in mm follows each part
 EXPLODED = (("RodLink", 18), ("NutFree", 12), ("WasherFree", 12), ("BearingFree", 18), ("HalfFree", 20),
-            ("HalfMount", 18), ("BearingMount", 12), ("WasherMount", 24), ("MountRight", 14), ("NutTrap", 0))
+            ("HalfMount", 18), ("BearingMount", 12), ("WasherMount", 24), ("MountRight", 40), ("NutTrap", 0))
 MOUNT_SCREWS, SCREW_PULL = ("ScrewM6Left", "ScrewM6Right"), 30
 # Parts on the print bed: label, X, Y in mm, turn in degrees
 PRINT_BED = (("SpoolHalf", 0, 0, 0), ("Mount3030", 81, 0, 14), ("Mount2020", 175, 0, 14))
