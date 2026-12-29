@@ -15,10 +15,10 @@ S = 0.01  # Blender units per mm; object coordinates stay in mm
 # layout and set name functions below; view points from the scene to the camera
 WALL_VIEW = (-1, -0.9, 0.55)
 SHOTS = {
-    "3030": dict(layout="assembled", args=("Assembly3030", False), set="wall", view=WALL_VIEW, aspect=0.625),
-    "3030-spool": dict(layout="assembled", args=("Assembly3030", True), set="wall", view=WALL_VIEW, aspect=0.8),
-    "2020": dict(layout="assembled", args=("Assembly2020", False), set="wall", view=WALL_VIEW, aspect=0.625),
-    "2020-spool": dict(layout="assembled", args=("Assembly2020", True), set="wall", view=WALL_VIEW, aspect=0.8),
+    "3030": dict(width=800, layout="assembled", args=("Assembly3030", False), set="wall", view=WALL_VIEW, aspect=0.625),
+    "3030-spool": dict(width=800, layout="assembled", args=("Assembly3030", True), set="wall", view=WALL_VIEW, aspect=0.8),
+    "2020": dict(width=800, layout="assembled", args=("Assembly2020", False), set="wall", view=WALL_VIEW, aspect=0.625),
+    "2020-spool": dict(width=800, layout="assembled", args=("Assembly2020", True), set="wall", view=WALL_VIEW, aspect=0.8),
     "exploded": dict(layout="exploded", args=("Assembly3030",), kit="Neutral", set="plain", view=(-0.5, -1, 0.3), aspect=0.28),
     "print": dict(layout="print_bed", args=(), kit="Neutral", set="bed", view=(-0.05, -1, 0.75), aspect=0.36),
 }
@@ -33,7 +33,7 @@ PRINTED = {"SpoolHalf": (0, 0, 1), "Mount3030": (0, 1, 0), "Mount2020": (0, 1, 0
 
 p = argparse.ArgumentParser()
 p.add_argument("--shot", choices=SHOTS, required=True)
-p.add_argument("--width", type=int, default=1600)
+p.add_argument("--width", type=int, help="image width in px; default: the shot's width, or 1600")
 p.add_argument("--samples", type=int, default=256)
 p.add_argument("--out", default=os.path.join(HERE, "out"))
 p.add_argument("--blend", help="also save the scene to this .blend file")
@@ -192,7 +192,6 @@ def pei():
 
 BLACK = black_plastic()
 NICKEL = metal("Nickel", (0.70, 0.66, 0.59), 0.2, 0.15)
-STEEL = metal("Steel", (0.62, 0.63, 0.65), 0.12, 0.1)
 # Colour schemes: RatRig black and acid green for 3030, LDO Voron blue for 2020; a shot's kit overrides its assembly's
 KITS = {
     "Neutral": dict(plastic=(0.62, 0.006, 0.008), extrusion=aluminium("Aluminium", (0.72, 0.73, 0.75), 0.35)),
@@ -206,12 +205,10 @@ def material(label, matrix, kit):
         return petg(label, PRINTED[label], matrix, KITS[kit]["plastic"])
     if label.startswith("Extrusion"):
         return KITS[kit]["extrusion"]
-    if label.startswith(("Screw", "Nut", "Lock nut", "Rod")):
+    if label.startswith(("Screw", "Nut", "Lock nut", "Rod")) or label in ("Washer", "bearing"):
         return NICKEL
     if label == "Spool":
         return BLACK
-    if label in ("Washer", "bearing"):
-        return STEEL
     raise ValueError("no material for part " + label)
 
 
@@ -375,8 +372,8 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 
 r = scene.render
-r.resolution_x = args.width
-r.resolution_y = round(args.width * shot["aspect"])
+r.resolution_x = args.width or shot.get("width", 1600)
+r.resolution_y = round(r.resolution_x * shot["aspect"])
 bpy.context.view_layer.update()
 cam.location, _ = cam.camera_fit_coords(
     bpy.context.evaluated_depsgraph_get(), [c for v in corners for c in v])
