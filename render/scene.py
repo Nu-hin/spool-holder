@@ -19,8 +19,8 @@ SHOTS = {
     "3030-spool": dict(layout="assembled", args=("Assembly3030", True), set="wall", view=WALL_VIEW, aspect=0.8),
     "2020": dict(layout="assembled", args=("Assembly2020", False), set="wall", view=WALL_VIEW, aspect=0.625),
     "2020-spool": dict(layout="assembled", args=("Assembly2020", True), set="wall", view=WALL_VIEW, aspect=0.8),
-    "exploded": dict(layout="exploded", args=("Assembly3030",), set="plain", view=(-0.5, -1, 0.3), aspect=0.28),
-    "print": dict(layout="print_bed", args=(), set="bed", view=(-0.05, -1, 0.75), aspect=0.36),
+    "exploded": dict(layout="exploded", args=("Assembly3030",), kit="Neutral", set="plain", view=(-0.5, -1, 0.3), aspect=0.28),
+    "print": dict(layout="print_bed", args=(), kit="Neutral", set="bed", view=(-0.05, -1, 0.75), aspect=0.36),
 }
 # Order along the axle in the exploded view, by link name; the gap in mm follows each part
 EXPLODED = (("RodLink", 18), ("NutFree", 12), ("WasherFree", 12), ("BearingFree", 18), ("HalfFree", 20),
@@ -101,8 +101,14 @@ class Nodes:
             self.set(self.bsdf.inputs[k.replace("_", " ")], v)
 
 
-def petg(label, direction, matrix):
-    """Red PETG. The layer lines tilt the normal analytically: they are close to one
+def srgb(hex_colour):
+    """Linear RGB from an sRGB hex colour."""
+    c = [int(hex_colour[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+
+
+def petg(label, direction, matrix, colour):
+    """PETG. The layer lines tilt the normal analytically: they are close to one
     pixel wide, where the Bump node's screen-space derivatives fail."""
     n = Nodes("PETG " + label)
     d_local = Vector(direction)
@@ -122,11 +128,11 @@ def petg(label, direction, matrix):
     # Dark grooves between layers; the colour also keeps the denoiser from smearing them
     side = n.math("SUBTRACT", 1, n.math("ABSOLUTE", along))
     groove = n.math("MULTIPLY", n.math("POWER", n.math("ABSOLUTE", slope), 4), n.math("MINIMUM", side, 0.5))
-    color = n.scale((0.62, 0.006, 0.008), n.math("SUBTRACT", 1, groove))
+    color = n.scale(colour, n.math("SUBTRACT", 1, groove))
     n.bsdf_set(Base_Color=color, Normal=normal, IOR=1.57,
                Roughness=n.remap(n.noise(coord, 0.15), 0.16, 0.28),
                Subsurface_Weight=0.06, Subsurface_Scale=0.01,
-               Subsurface_Radius=(1.0, 0.1, 0.1))
+               Subsurface_Radius=tuple(0.1 + 0.9 * c / max(colour) for c in colour))
     return n.mat
 
 
@@ -138,13 +144,16 @@ def metal(name, color, roughness, bevel, spread=0.05):
     return n.mat
 
 
-def aluminium():
+def aluminium(name, colour, roughness, coat=0.0):
     """Anodised aluminium with faint die lines along the extrusion (world Y)."""
-    n = Nodes("Aluminium")
+    n = Nodes(name)
     pos = n.add("NewGeometry").outputs["Position"]
     lines = n.noise(n.vec("MULTIPLY", pos, (1, 0.004, 1)), 90, 4)
-    n.bsdf_set(Base_Color=(0.72, 0.73, 0.75, 1), Metallic=1.0, Normal=n.bevel(0.25),
-               Roughness=n.remap(lines, 0.24, 0.46))
+    normal = n.bevel(0.25)
+    # A clear coat gives dark anodising highlights on its edges and slot walls
+    n.bsdf_set(Base_Color=(*colour, 1), Metallic=1.0, Normal=normal,
+               Roughness=n.remap(lines, roughness - 0.11, roughness + 0.11),
+               Coat_Weight=coat, Coat_Roughness=0.3, Coat_Normal=normal)
     return n.mat
 
 
@@ -181,16 +190,22 @@ def pei():
     return n.mat
 
 
-ALUMINIUM, BLACK = aluminium(), black_plastic()
+BLACK = black_plastic()
 NICKEL = metal("Nickel", (0.70, 0.66, 0.59), 0.2, 0.15)
 STEEL = metal("Steel", (0.62, 0.63, 0.65), 0.12, 0.1)
+# Colour schemes: RatRig black and acid green for 3030, LDO Voron blue for 2020; a shot's kit overrides its assembly's
+KITS = {
+    "Neutral": dict(plastic=(0.62, 0.006, 0.008), extrusion=aluminium("Aluminium", (0.72, 0.73, 0.75), 0.35)),
+    "Assembly3030": dict(plastic=srgb("A2E02A"), extrusion=aluminium("Black anodised", srgb("4A4F53"), 0.32, coat=0.6)),
+    "Assembly2020": dict(plastic=srgb("3D74A3"), extrusion=aluminium("Blue anodised", srgb("1A6FC4"), 0.28)),
+}
 
 
-def material(label, matrix):
+def material(label, matrix, kit):
     if label in PRINTED:
-        return petg(label, PRINTED[label], matrix)
+        return petg(label, PRINTED[label], matrix, KITS[kit]["plastic"])
     if label.startswith("Extrusion"):
-        return ALUMINIUM
+        return KITS[kit]["extrusion"]
     if label.startswith(("Screw", "Nut", "Lock nut", "Rod")):
         return NICKEL
     if label == "Spool":
@@ -223,29 +238,29 @@ def bounds(mesh, matrix):
     return points.min(0), points.max(0)
 
 
-# Layouts return (name, label, mesh, matrix in mm) for every object
+# Layouts return (name, label, mesh, matrix in mm, colour scheme) for every object
 
 def assembled(assembly, with_spool):
-    return [(p["name"], p["label"], p["mesh"], Matrix(p["matrix"])) for p in ASSEMBLIES[assembly]
+    return [(p["name"], p["label"], p["mesh"], Matrix(p["matrix"]), assembly) for p in ASSEMBLIES[assembly]
             if with_spool or p["label"] != "Spool"]
 
 
 def exploded(assembly):
     links = {}
-    for name, label, mesh, matrix in assembled(assembly, False):
+    for name, label, mesh, matrix, kit in assembled(assembly, False):
         if label == "SpoolHalf":
             mesh += "-punched"
-        links.setdefault(name, []).append((name, label, mesh, matrix))
+        links.setdefault(name, []).append((name, label, mesh, matrix, kit))
     result, x, shift = [], 0, {}
     for name, gap in EXPLODED:
-        boxes = [bounds(mesh, matrix) for _, _, mesh, matrix in links[name]]
+        boxes = [bounds(mesh, matrix) for _, _, mesh, matrix, _ in links[name]]
         left, right = min(lo[0] for lo, _ in boxes), max(hi[0] for _, hi in boxes)
         shift[name] = x - left
         x += right - left + gap
     for name in MOUNT_SCREWS:
         shift[name] = shift["MountRight"] - SCREW_PULL
     for name, dx in shift.items():
-        result += [(n, l, m, Matrix.Translation((dx - x / 2, 0, 0)) @ mat) for n, l, m, mat in links[name]]
+        result += [(n, l, m, Matrix.Translation((dx - x / 2, 0, 0)) @ mat, k) for n, l, m, mat, k in links[name]]
     return result
 
 
@@ -258,15 +273,15 @@ def print_bed():
         lo, hi = bounds(meshes[label], matrix)
         middle = (PRINT_BED[0][1] + PRINT_BED[-1][1]) / 2
         matrix = Matrix.Translation((x - (lo[0] + hi[0]) / 2 - middle, y - (lo[1] + hi[1]) / 2, -lo[2])) @ matrix
-        result.append((label, label, meshes[label], matrix))
+        result.append((label, label, meshes[label], matrix, None))
     return result
 
 
 shot = SHOTS[args.shot]
 corners = []
-for name, label, mesh_name, matrix in globals()[shot["layout"]](*shot["args"]):
+for name, label, mesh_name, matrix, kit in globals()[shot["layout"]](*shot["args"]):
     mesh = load(mesh_name)
-    mesh.materials.append(material(label, matrix))
+    mesh.materials.append(material(label, matrix, shot.get("kit", kit)))
     obj = bpy.data.objects.new(name, mesh)
     obj.matrix_world = Matrix.Scale(S, 4) @ matrix
     scene.collection.objects.link(obj)
