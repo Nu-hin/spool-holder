@@ -191,7 +191,7 @@ def material(label, matrix):
         return petg(label, PRINTED[label], matrix)
     if label.startswith("Extrusion"):
         return ALUMINIUM
-    if label.startswith(("Screw", "Nut", "Rod")):
+    if label.startswith(("Screw", "Nut", "Lock nut", "Rod")):
         return NICKEL
     if label == "Spool":
         return BLACK
