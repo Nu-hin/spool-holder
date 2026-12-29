@@ -39,7 +39,7 @@
 
 ## Editing the model
 
-`spool-holder.FCStd` is the source of truth. The parts are parametric PartDesign bodies, linked into two assemblies, `Assembly3030` and `Assembly2020` (hidden by default). Both share the part bodies but have their own links and joints, so repeat any change of position in both.
+`spool-holder.FCStd` is the source of truth. The printed parts are parametric PartDesign bodies, linked into two assemblies, `Assembly3030` and `Assembly2020` (hidden by default). Both share the part bodies but have their own links and joints, so repeat any change of position in both.
 
 - **Printed:** `SpoolHalf`, `Mount3030`, `Mount2020`
 - **Reference only:** `Spool`, `bearing`, `Washer`, `Rod M5x110`, `Nut M5`, `Lock nut M5`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
