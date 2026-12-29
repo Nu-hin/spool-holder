@@ -4,9 +4,10 @@ A 3D-printed filament spool holder for 3030 or 2020 aluminium extrusion. The spo
 
 Also on [Printables](https://www.printables.com/model/1969559-super-smooth-ball-bearing-spool-holder-for-3030-20).
 
-![Spool holder with a spool](doc/images/assembly-with-spool.jpg)
-
-![Spool holder without a spool](doc/images/assembly.jpg)
+| 3030 | 2020 |
+|---|---|
+| ![On 3030 extrusion with a spool](doc/images/assembly-with-spool.jpg) | ![On 2020 extrusion with a spool](doc/images/assembly-2020-with-spool.jpg) |
+| ![On 3030 extrusion without a spool](doc/images/assembly.jpg) | ![On 2020 extrusion without a spool](doc/images/assembly-2020.jpg) |
 
 ## Spool size
 
