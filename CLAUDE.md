@@ -87,4 +87,5 @@ render/render.sh 3030-spool --width 960 --samples 64    # quick draft; overwrite
 - `scene.py` assigns materials by part label, so a new or renamed part needs an entry in `material()`; a printed part also needs its print direction in `PRINTED`. Add new parts to `EXPLODED` and `PRINT_BED` too.
 - Axes: the axle runs along X with the mount at +X, the extrusion along Y, and up is +Z.
 - Layer lines are 0.2 mm, so they are faint at the default 1600 px. Use `--width 2400 --crop X0 Y0 X1 Y1` to check them.
-- The JPEGs in `doc/images/` are renders at quality 90: `assembly` is `3030`, `assembly-with-spool` is `3030-spool`, `exploded` is `exploded`, `print-orientation` is `print`. `section.png` is a FreeCAD image.
+- The JPEGs in `doc/images/` are renders at quality 90: `exploded` is `exploded`, `print-orientation` is `print`. The README shows `assembly` (`3030`), `assembly-with-spool` (`3030-spool`), `assembly-2020` (`2020`) and `assembly-2020-with-spool` (`2020-spool`) in a table; these shots render 800 px wide.
+- `KITS` in `scene.py` sets the colours of each assembly's shots: black and acid green for 3030, blue for 2020. `exploded` and `print` use the red `Neutral` kit, which matches the model's own colours. `section.png` is a FreeCAD image.
