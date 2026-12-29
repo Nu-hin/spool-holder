@@ -4,27 +4,23 @@ See the [bill of materials](../README.md#bill-of-materials) for the parts.
 
 ![Exploded view](images/exploded.jpg)
 
-From left to right: M5×35 screw, bearing, cone, bearing, washer, heat-set insert, spacer, heat-set insert, washer, bearing, cone, bearing, washer, mount with its two M6 screws, M5×60 screw. The images show `Mount3030`; `Mount2020` goes together the same way, with M5×10 screws. The T-nuts are not shown.
+From left to right: threaded rod, lock nut, washer, bearing, spool half, spool half, bearing, washer, mount with its two M6 screws, hex nut. The images show `Mount3030`; `Mount2020` goes together the same way, with M5×10 screws. The T-nuts are not shown.
 
 ## 1. Prepare the parts
 
-1. Punch the sacrificial layer out of both cones.
-2. Melt one insert into each end of the spacer, flush with the surface. A long M5 screw through both inserts keeps them straight and lines up their threads.
-3. Press a bearing into both pockets of each cone, flush with the surface.
+1. Punch the sacrificial layer out of both spool halves.
+2. Press a bearing into the pocket of each half, flush with the ring.
 
 ## 2. Build the axle
 
-Do this before fixing the mount to the extrusion, which covers the head of the M5×60 screw.
+Do this before fixing the mount to the extrusion, which covers the nut trap.
 
-1. Push the M5×60 screw through the mount from the base, so that its head sits in the counterbore.
-2. Slide on a washer, a cone with its wide end towards the mount, and another washer.
-3. Screw the spacer onto the M5×60 screw. Stop while the cone still turns freely.
-4. Put the last washer and the second cone, wide end outwards, on the other side of the spacer.
-5. Screw in the M5×35 screw until its tip meets the tip of the M5×60 screw.
-6. Tighten the two screws against each other.
-7. Check that both cones spin freely. If one is stiff, loosen the screws, back off the one on that side slightly and tighten them again.
-
-The section shows the finished axle, with the two screw tips meeting inside the spacer:
+1. Put the hex nut into the nut trap in the base of the mount.
+2. Screw the rod into the nut through the axle hole, from the side that faces the spool, until its end is level with the outer face of the nut or up to 1 mm past it. Medium-strength threadlocker on the nut keeps the rod from turning when you tighten the lock nut.
+3. Slide on a washer and a spool half, ring towards the mount.
+4. Slide on the second half, ring outwards, turned so that its fingers enter the slots of the first half.
+5. Put on the second washer and the lock nut.
+6. Tighten the lock nut until the hub has no play along the rod but still spins freely. This also presses the fingers of the two halves into each other.
 
 ![Section through the axle](images/section.png)
 
@@ -36,4 +32,4 @@ The section shows the finished axle, with the two screw tips meeting inside the 
 
 ## 4. Load a spool
 
-Lift the spool over the outer ring and lower it onto both cones, between the two rings.
+Lift the spool over the outer ring and lower it onto both halves, between the two rings.
