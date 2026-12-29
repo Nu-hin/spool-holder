@@ -35,16 +35,16 @@
 | | Wing thickness | 10.5 mm |
 | | Key | 34 × 5.7 × 2 mm |
 | Assembly | Distance between the rings | 69.4 mm |
-| | Rod length used | 109.1 mm: hex nut 4, mount 23.6, washers 2 × 1, hub 73, lock nut 5, 1.5 past the lock nut |
+| | Rod length used | 109.8 mm: hex nut 4.7, mount 23.6, washers 2 × 1, hub 73, lock nut 5, 1.5 past the lock nut |
 
 ## Editing the model
 
 `spool-holder.FCStd` is the source of truth. The parts are parametric PartDesign bodies, linked into two assemblies, `Assembly3030` and `Assembly2020` (hidden by default). Both share the part bodies but have their own links and joints, so repeat any change of position in both.
 
 - **Printed:** `SpoolHalf`, `Mount3030`, `Mount2020`
-- **Reference only:** `Spool`, `bearing`, `Washer`, `Rod M5x110`, `Nut M5`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
+- **Reference only:** `Spool`, `bearing`, `Washer`, `Rod M5x110`, `Nut M5`, `Lock nut M5`, `Screw M6x10`, `Screw M5x10`, `Extrusion3030`, `Extrusion2020`
 
-`Nut M5` stands in for both the hex nut and the lock nut. The named constraints in the sketches of `SpoolHalf` hold its dimensions. The finger taper follows `WedgeOffset` in `FingerSlotSketch`.
+The rod, nuts and screws are threaded models from the [Fasteners workbench](https://github.com/shaise/FreeCAD_FastenersWB), stored as plain solids. The named constraints in the sketches of `SpoolHalf` hold its dimensions. The finger taper follows `WedgeOffset` in `FingerSlotSketch`.
 
 The slots of `Extrusion3030` and `Extrusion2020` use typical dimensions, apart from their 8 mm and 6 mm openings. `Extrusion2020` is a T-slot profile. Measure your own extrusion before relying on the slot depth. The wings of `Mount2020` keep the M5×10 tips clear of slots at least 5.5 mm deep.
 

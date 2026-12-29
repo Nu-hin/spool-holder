@@ -33,7 +33,7 @@ The modelled spool is 200 mm in diameter and 60 mm wide, with a 60 mm bore.
 |---|---|---|---|
 | 2 | Ball bearing 695ZZ | 5 × 13 × 4 mm | One in each spool half |
 | 1 | M5 threaded rod (DIN 976) | 110 mm | Axle |
-| 1 | M5 hex nut (ISO 4032) | 8 mm across flats, 4 mm thick | In the nut trap of the mount |
+| 1 | M5 hex nut (ISO 4032) | 8 mm across flats, 4.7 mm thick | In the nut trap of the mount |
 | 1 | M5 nylon-insert lock nut (ISO 10511) | 8 mm across flats, 5 mm thick | Free end of the axle |
 | 2 | Metal M5 washer | 5 × 7 × 1 mm | Between the bearings and the mount and lock nut |
 | 2 | M6 cap head screw (ISO 4762) | M6×10 | `Mount3030` to extrusion |
