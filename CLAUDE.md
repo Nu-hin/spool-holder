@@ -4,29 +4,33 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool hangs by its bore on two mirrored cones, which turn on bearings around a fixed M5 axle. One mount holds the axle on a 3030 or 2020 aluminium extrusion.
+A 3D-printed filament spool holder for 3D printers, modelled in FreeCAD. The spool hangs by its bore on a hub of two identical halves, which turns on two bearings around a fixed 110 mm M5 threaded rod. One mount holds the rod on a 3030 or 2020 aluminium extrusion.
 
 Printed parts (one body each; `Spool` and the hardware are reference models only):
 
-- `CenteringCone` (2 pcs): holds two 695ZZ bearings (5 × 13 × 4 mm). Print it wide end down; the sacrificial layer above the wide-end bearing pocket is punched out after printing.
-- `Spacer`: fixed cylinder between the cones, with an M5 heat insert (`HeatInsert`, 6.8 mm OD, 10 mm long) in each end. `HeatInsert` is an imported CC0 model from Innerscene, stretched to 10 mm; its knurl is 7.1 mm OD.
-- `Mount3030`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut. Print it on its side, with the 45° slope on the key facing down.
+- `SpoolHalf` (2 pcs): cone with a ring, and a tube ending in three tapered fingers and slots. One half turned end for end wedges into the other; the finger tips stop 1 mm short of the slot floors so the wedge seats first. Holds one 695ZZ bearing (5 × 13 × 4 mm) in a pocket at the ring end, on a 10 mm lip that touches only the outer ring. Print it ring down; the sacrificial layer over the lip hole is punched out after printing. Its sketches are fully constrained with named dimensions.
+- `Mount3030`: fixed to the extrusion with two M6 screws and T-nuts. The key on its underside sits in the 8 mm extrusion slot and leaves at least 16 mm free at each T-nut. A hex nut trap for the rod's M5 nut opens through the key, corner up in print orientation. Print it on its side, with the 45° slope on the key facing down.
 - `Mount2020`: alternative to `Mount3030` for 2020 T-slot and V-slot extrusion with a 6 mm slot, fixed with two M5×10 screws and T-nuts. An independent copy of the `Mount3030` features, so shared changes go into both. Its 10.5 mm wings keep the screw tips clear of a 5.5 mm deep slot. Same print orientation.
 
-`Assembly3030` and `Assembly2020` link the same part bodies but have separate links and joints; position changes go into both. After resizing a part, check that joined parts followed: the Assembly joints cache positions.
+`Assembly3030` and `Assembly2020` link the same part bodies but have separate links and joints; position changes go into both. After resizing a part, check that joined parts followed: the Assembly joints cache positions. `RodLink` is grounded; the other parts join it, the mount or a half.
 
-Other hardware:
+Other hardware, along the rod from the extrusion: M5 hex nut in the nut trap, mount (23.6 mm), 1 mm washer, the two halves (73 mm ring to ring), 1 mm washer, M5 nylon-insert lock nut (5 mm). That uses 109.1 mm of the rod, including 1.5 mm past the lock nut. The 7 mm washers touch only the bearings' inner rings. `Nut M5` (4 mm) models both nuts.
 
-- M5 cap head screws, lengths including the head: 65 mm on the mount side, 40 mm on the free side.
-- Three 1 mm metal M5 spacers: one between each cone and `Spacer`, one between a cone and the mount. They touch only the bearings' inner rings.
+## Default state
+
+Always leave the model in this state: only `Assembly3030` visible, its `Spool` link hidden, and the camera looking roughly along the axle from the free end at a slight angle.
 
 ## Workflow
 
-The user models in the FreeCAD GUI, and the `.FCStd` file is the source of truth. Use headless scripts to inspect, check and export it.
+The user models in the FreeCAD GUI, and the `.FCStd` file is the source of truth. Use headless scripts to inspect, check and export it. When the FreeCAD MCP server is connected, edit the open document in the GUI instead; saving from the GUI keeps the view data.
+
+Setting a joint's `Offset1` or `Offset2` makes the assembly solve, which moves parts. To pin joints to chosen positions, compute every offset first, assign them all, reset the link placements and then solve once.
+
+`printables.com/` holds the Printables listing; git ignores it.
 
 The `Placement` of each printed body puts it in print orientation, resting on Z = 0, so every STL export is ready to print. Set it on new printed parts too, and check it after changing a part's size. The assembly links ignore it.
 
-`printables.com/` holds the Printables listing. Its `stl/` files are copies of `stl/` with the quantity in the name, so update both together. After editing `description.md`, regenerate `description.html` with `pandoc -s -f markdown-smart --metadata pagetitle="Description"`.
+Its `stl/` files are copies of `stl/` with the quantity in the name, so update both together. After editing `description.md`, regenerate `description.html` with `pandoc -s -f markdown-smart --metadata pagetitle="Description"`.
 
 Before writing to an `.FCStd`:
 
@@ -35,7 +39,7 @@ Before writing to an `.FCStd`:
 
 ## Running FreeCAD headlessly
 
-FreeCAD 1.1.4 is installed as a flatpak; there is no `freecad` on `PATH`.
+FreeCAD 26.3 is installed as a flatpak; there is no `freecad` on `PATH`.
 
 ```bash
 flatpak run --env=MODEL="$PWD/<model>.FCStd" --command=FreeCADCmd org.freecad.FreeCAD "$PWD/<script>.py" </dev/null
