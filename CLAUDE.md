@@ -14,7 +14,9 @@ Printed parts (one body each; `Spool` and the hardware are reference models only
 
 `Assembly3030` and `Assembly2020` link the same part bodies but have separate links and joints; position changes go into both. After resizing a part, check that joined parts followed: the Assembly joints cache positions. `RodLink` is grounded; the other parts join it, the mount or a half.
 
-Other hardware, along the rod from the extrusion: M5 hex nut in the nut trap, mount (23.6 mm), 1 mm washer, the two halves (73 mm ring to ring), 1 mm washer, M5 nylon-insert lock nut (5 mm). That uses 109.1 mm of the rod, including 1.5 mm past the lock nut. The 7 mm washers touch only the bearings' inner rings. `Nut M5` (4 mm) models both nuts.
+Other hardware, along the rod from the extrusion: M5 hex nut (4.7 mm) on the trap floor, mount (23.6 mm), 1 mm washer, the two halves (73 mm ring to ring), 1 mm washer, M5 nylon-insert lock nut (5 mm). That uses 109.8 mm of the rod, including 1.5 mm past the lock nut. The 7 mm washers touch only the bearings' inner rings.
+
+`Nut M5` (ISO 4032), `Lock nut M5` (ISO 10511), `Rod M5x110` and the ISO 4762 screws are threaded models made with the Fasteners workbench and stored as plain `Part::Feature` solids, so the file opens without it. Each shape is a compound holding one solid, which puts the model in the frame of the part it replaced. To change one, generate the new size with the workbench (installed in the flatpak's `Mod/fasteners`), wrap it the same way, assign it to the existing object's `Shape`, then re-pin the joints that reference it.
 
 ## Default state
 
