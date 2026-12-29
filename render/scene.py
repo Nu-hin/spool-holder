@@ -23,17 +23,13 @@ SHOTS = {
     "print": dict(layout="print_bed", args=(), set="bed", view=(-0.05, -1, 0.75), aspect=0.36),
 }
 # Order along the axle in the exploded view, by link name; the gap in mm follows each part
-EXPLODED = (("ScrewFreeLink", 14), ("BearingLeftOuter", 24), ("ConeLeft", 14), ("BearingLeftInner", 12),
-            ("WasherLeft", 12), ("InsertLeft", 14), ("SpacerLink", 14), ("InsertRight", 12), ("WasherRight", 12), ("BearingRightInner", 18),
-            ("ConeRight", 28), ("BearingRightOuter", 12), ("WasherMount", 36), ("MountRight", 14),
-            ("ScrewMountLink", 0))
+EXPLODED = (("RodLink", 18), ("NutFree", 12), ("WasherFree", 12), ("BearingFree", 18), ("HalfFree", 20),
+            ("HalfMount", 18), ("BearingMount", 12), ("WasherMount", 24), ("MountRight", 14), ("NutTrap", 0))
 MOUNT_SCREWS, SCREW_PULL = ("ScrewM6Left", "ScrewM6Right"), 30
 # Parts on the print bed: label, X, Y in mm, turn in degrees
-PRINT_BED = (("CenteringCone", 0, 0, 0), ("Spacer", 52, 0, 0),
-             ("Mount3030", 124, 0, 14), ("Mount2020", 218, 0, 14))
+PRINT_BED = (("SpoolHalf", 0, 0, 0), ("Mount3030", 81, 0, 14), ("Mount2020", 175, 0, 14))
 # Print direction in the part's own coordinates
-PRINTED = {"CenteringCone": (-1, 0, 0), "Spacer": (1, 0, 0),
-           "Mount3030": (0, 1, 0), "Mount2020": (0, 1, 0)}
+PRINTED = {"SpoolHalf": (0, 0, 1), "Mount3030": (0, 1, 0), "Mount2020": (0, 1, 0)}
 
 p = argparse.ArgumentParser()
 p.add_argument("--shot", choices=SHOTS, required=True)
@@ -188,7 +184,6 @@ def pei():
 ALUMINIUM, BLACK = aluminium(), black_plastic()
 NICKEL = metal("Nickel", (0.70, 0.66, 0.59), 0.2, 0.15)
 STEEL = metal("Steel", (0.62, 0.63, 0.65), 0.12, 0.1)
-BRASS = metal("Brass", (0.80, 0.56, 0.22), 0.2, 0.1)
 
 
 def material(label, matrix):
@@ -200,10 +195,8 @@ def material(label, matrix):
         return NICKEL
     if label == "Spool":
         return BLACK
-    if label in ("Washer", "bearing"):
+    if label in ("Washer", "bearing") or label.startswith(("Nut", "Rod")):
         return STEEL
-    if label == "HeatInsert":
-        return BRASS
     raise ValueError("no material for part " + label)
 
 
@@ -240,7 +233,7 @@ def assembled(assembly, with_spool):
 def exploded(assembly):
     links = {}
     for name, label, mesh, matrix in assembled(assembly, False):
-        if label == "CenteringCone":
+        if label == "SpoolHalf":
             mesh += "-punched"
         links.setdefault(name, []).append((name, label, mesh, matrix))
     result, x, shift = [], 0, {}
@@ -263,7 +256,8 @@ def print_bed():
         upright = Vector(PRINTED[label]).rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4()
         matrix = Matrix.Rotation(math.radians(turn), 4, "Z") @ upright
         lo, hi = bounds(meshes[label], matrix)
-        matrix = Matrix.Translation((x - (lo[0] + hi[0]) / 2 - 109, y - (lo[1] + hi[1]) / 2, -lo[2])) @ matrix
+        middle = (PRINT_BED[0][1] + PRINT_BED[-1][1]) / 2
+        matrix = Matrix.Translation((x - (lo[0] + hi[0]) / 2 - middle, y - (lo[1] + hi[1]) / 2, -lo[2])) @ matrix
         result.append((label, label, meshes[label], matrix))
     return result
 

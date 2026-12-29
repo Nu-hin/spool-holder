@@ -12,9 +12,9 @@ exported = set()
 
 
 def punched(shape):
-    """The cone without its sacrificial layer: the axle hole, its narrowest bore, cut right through."""
-    radius = min(f.Surface.Radius for f in shape.Faces if isinstance(f.Surface, Part.Cylinder))
-    return shape.cut(Part.makeCylinder(radius, 200, FreeCAD.Vector(-100, 0, 0), FreeCAD.Vector(1, 0, 0)))
+    """The part without its sacrificial layer: its narrowest bore, cut right through."""
+    bore = min((f.Surface for f in shape.Faces if isinstance(f.Surface, Part.Cylinder)), key=lambda s: s.Radius)
+    return shape.cut(Part.makeCylinder(bore.Radius, 200, bore.Center - bore.Axis * 100, bore.Axis))
 
 
 def export(obj, suffix="", change=lambda shape: shape):
@@ -49,7 +49,7 @@ for assembly in (doc.Assembly, doc.Assembly001):
             m = placement.Matrix.A
             parts.append({"name": link.Name, "label": label, "mesh": export(obj),
                           "matrix": [m[i:i + 4] for i in range(0, 16, 4)]})
-export(doc.Body001, "-punched", punched)
+export(doc.SpoolHalf, "-punched", punched)
 with open(os.path.join(OUT, "scene.json"), "w") as f:
     json.dump(scene, f, indent=1)
 print("EXPORT OK")
