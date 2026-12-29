@@ -30,11 +30,9 @@ The user models in the FreeCAD GUI, and the `.FCStd` file is the source of truth
 
 Setting a joint's `Offset1` or `Offset2` makes the assembly solve, which moves parts. To pin joints to chosen positions, compute every offset first, assign them all, reset the link placements and then solve once.
 
-`printables.com/` holds the Printables listing; git ignores it.
+`printables.com/` holds the Printables listing; git ignores it. Its `stl/` files are copies of `stl/` with the quantity in the name, so update both together. After editing `description.md`, regenerate `description.html` with `pandoc -s -f markdown-smart --metadata pagetitle="Description"`.
 
 The `Placement` of each printed body puts it in print orientation, resting on Z = 0, so every STL export is ready to print. Set it on new printed parts too, and check it after changing a part's size. The assembly links ignore it.
-
-Its `stl/` files are copies of `stl/` with the quantity in the name, so update both together. After editing `description.md`, regenerate `description.html` with `pandoc -s -f markdown-smart --metadata pagetitle="Description"`.
 
 Before writing to an `.FCStd`:
 
