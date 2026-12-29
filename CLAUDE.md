@@ -18,7 +18,7 @@ Other hardware, along the rod from the extrusion: M5 hex nut in the nut trap, mo
 
 ## Default state
 
-Always leave the model in this state: only `Assembly3030` visible, its `Spool` link hidden, and the camera looking roughly along the axle from the free end at a slight angle, with Z up. Check it before every commit of the `.FCStd`.
+Always leave the model in this state: only `Assembly3030` visible, its `Spool` link hidden and everything else in it shown, and the camera looking roughly along the axle from the free end at a slight angle, with Z up. Check it before every commit of the `.FCStd`.
 
 MCP screenshots (`include_screenshot`, `get_view`) turn the camera to their named view, so set the camera after the last screenshot and check it with `ActiveView.saveImage` to a path under the home directory.
 
