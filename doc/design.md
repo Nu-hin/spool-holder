@@ -7,7 +7,7 @@
 - **Fixed parts:** the mount, the threaded rod, both nuts, the washers and the inner rings of the bearings.
 - **Turning parts:** the two spool halves and the outer rings of the bearings. The halves join into one hub, which turns on one bearing at each end, 69 mm apart.
 - **Joint:** the halves are the same part. Each has three fingers and three slots, all 60° wide at the joint plane, so one half turned end for end meshes with the other. The finger sides taper by 10°, so the fingers wedge into the slots without side play. The finger tips stop 1 mm short of the slot floors, so the wedge always seats first.
-- **Axle:** the rod screws into the hex nut in the nut trap of the mount. The lock nut on the free end presses the stack together: washer, bearing, both halves, bearing, washer, mount. Tightened just enough to take out the play, it holds the joint closed without loading the bearings.
+- **Axle:** the rod cuts its own thread through the 4.8 mm axle hole of the mount and screws into the hex nut in the nut trap. The tight hole holds the rod without play, and its friction keeps the rod from turning when the lock nut is tightened. The lock nut on the free end presses the stack together: washer, bearing, both halves, bearing, washer, mount. Tightened just enough to take out the play, it holds the joint closed without loading the bearings.
 - **Washers:** they keep the rings 1 mm away from the mount and the lock nut.
 - **Key:** it sits in the slot and aligns the mount with the extrusion. The nut trap opens through its middle.
 
@@ -24,12 +24,12 @@
 | | Lip above the pocket | 10 mm hole, touches only the outer ring |
 | | Fingers | 3, 60° wide at the joint plane, sides tapered 10° |
 | `Mount3030` | Size, without the key | 82 × 30 × 29 mm |
-| | Axle hole | 5.3 mm (ISO M5, fine fit), 23.6 mm long |
+| | Axle hole | 4.8 mm, 23.6 mm long; the rod cuts its own thread |
 | | Nut trap | 8.2 mm across flats, 7.4 mm deep including the key |
 | | M6 hole spacing | 56 mm |
 | | Key | 34 × 7.7 × 2 mm |
 | `Mount2020` | Size, without the key | 82 × 20 × 29 mm |
-| | Axle hole | 5.3 mm (ISO M5, fine fit), 23.6 mm long |
+| | Axle hole | 4.8 mm, 23.6 mm long; the rod cuts its own thread |
 | | Nut trap | 8.2 mm across flats, 7.4 mm deep including the key |
 | | M5 hole spacing | 56 mm |
 | | Wing thickness | 10.5 mm |

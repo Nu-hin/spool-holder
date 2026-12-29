@@ -16,7 +16,7 @@ From left to right: threaded rod, lock nut, washer, bearing, spool half, spool h
 Do this before fixing the mount to the extrusion, which covers the nut trap.
 
 1. Put the hex nut into the nut trap in the base of the mount.
-2. Screw the rod into the nut through the axle hole, from the side that faces the spool, until its end is level with the outer face of the nut or up to 1 mm past it. Medium-strength threadlocker on the nut keeps the rod from turning when you tighten the lock nut.
+2. Screw the rod through the axle hole, from the side that faces the spool, and into the nut, until its end is level with the outer face of the nut or up to 1 mm past it. The hole is undersize, so the rod cuts its own thread and needs some force: hold a finger on the nut until the rod catches it.
 3. Slide on a washer and a spool half, ring towards the mount.
 4. Slide on the second half, ring outwards, turned so that its fingers enter the slots of the first half.
 5. Put on the second washer and the lock nut.
